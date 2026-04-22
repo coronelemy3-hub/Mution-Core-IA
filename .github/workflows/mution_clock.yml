@@ -1,0 +1,12 @@
+name: Mution-Basic-Auto
+on:
+  schedule:
+    - cron: '*/30 * * * *' # Se activa solo cada 30 min automáticamente
+  workflow_dispatch:      # Permite activarlo tú mismo si quieres
+jobs:
+  run-ia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Iniciar Cerebro Mution
+        run: python core/brain.py
